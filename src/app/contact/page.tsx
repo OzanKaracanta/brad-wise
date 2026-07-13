@@ -18,7 +18,7 @@ export default function ContactPage() {
       />
       <section className="section-padding">
         <div className="container-narrow">
-          <ContactForm />
+          <ContactForm className="editorial-card p-8 md:p-10" />
         </div>
       </section>
     </>

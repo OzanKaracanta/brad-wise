@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
+import { useContactModal } from "@/components/shared/contact-modal";
 import { Button } from "@/components/ui/button";
 import { navLinks, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ const navCtaClassName =
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { openContactModal } = useContactModal();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
@@ -46,7 +48,11 @@ export function SiteHeader() {
           <Button variant="ghost" size="sm" render={<Link href="/library" />}>
             Library
           </Button>
-          <Button variant="ghost" className={navCtaClassName} render={<Link href="/consulting" />}>
+          <Button
+            variant="ghost"
+            className={navCtaClassName}
+            onClick={openContactModal}
+          >
             Work With Brad
           </Button>
         </div>
@@ -86,7 +92,10 @@ export function SiteHeader() {
             <Button
               variant="ghost"
               className={cn(navCtaClassName, "h-11 w-full px-6 text-base")}
-              render={<Link href="/consulting" />}
+              onClick={() => {
+                setMobileOpen(false);
+                openContactModal();
+              }}
             >
               Work With Brad
             </Button>

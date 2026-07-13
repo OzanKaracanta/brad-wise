@@ -19,7 +19,7 @@ export function HeroLeadForm() {
       />
       <Button
         type="submit"
-        className="hero-lead-submit h-11 shrink-0 rounded-full px-5 text-sm font-semibold sm:h-12 sm:px-6"
+        className="hero-lead-submit h-11 shrink-0 rounded-xl px-5 text-sm font-semibold sm:h-12 sm:rounded-full sm:px-6"
       >
         Get Wise Words
         <ArrowRight className="size-4" data-icon="inline-end" />

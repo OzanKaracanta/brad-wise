@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Play } from "lucide-react";
 
 import { HeroLeadForm } from "@/components/sections/hero-lead-form";
+import { useContactModal } from "@/components/shared/contact-modal";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { Button } from "@/components/ui/button";
 import { siteConfig, wiseUpPodcast } from "@/lib/site-config";
@@ -14,6 +17,8 @@ const proofPoints = [
 ] as const;
 
 export function HeroSection() {
+  const { openContactModal } = useContactModal();
+
   return (
     <section className="relative min-h-[min(92svh,920px)] overflow-hidden border-b border-border">
       {/* Full-bleed portrait */}
@@ -120,7 +125,7 @@ export function HeroSection() {
                 variant="outline"
                 size="lg"
                 className="h-11 rounded-full border-border/80 bg-background/40 px-5 text-sm backdrop-blur-sm hover:border-brand-gold/40 hover:bg-brand-gold-muted/30 sm:h-12 sm:px-6 sm:text-base"
-                render={<Link href="/consulting" />}
+                onClick={openContactModal}
               >
                 Work With Brad
               </Button>

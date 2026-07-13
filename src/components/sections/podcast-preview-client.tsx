@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 
 import { PodcastAudioProvider } from "@/components/shared/podcast-audio-provider";
 import { PodcastPlayButton } from "@/components/shared/podcast-play-button";
@@ -105,6 +105,26 @@ export function PodcastPreviewClient({ episodes }: PodcastPreviewClientProps) {
                 View all episodes
               </Button>
             </div>
+          </div>
+
+          <div className="editorial-card mt-10 flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 md:p-8">
+            <div className="space-y-2">
+              <h3 className="font-heading text-xl text-foreground md:text-2xl">
+                Sponsor the Wise Up Podcast
+              </h3>
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                Reach operators, leaders, and decision-makers with a brand
+                presence on conversations that move the needle.
+              </p>
+            </div>
+            <Button
+              size="lg"
+              className="h-11 shrink-0 px-6"
+              render={<Link href="/contact" />}
+            >
+              Become a sponsor
+              <ArrowRight className="size-4" data-icon="inline-end" />
+            </Button>
           </div>
         </div>
       </section>
